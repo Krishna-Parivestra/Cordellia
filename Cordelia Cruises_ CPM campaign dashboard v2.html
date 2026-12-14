@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cordelia Cruises: CPM campaign dashboard</title>
+<meta name="claude:search" content="Marketing campaign dashboard for a cruise brand’s CPM media buy across Google Pay, MakeMyTrip and Sun TV web inventory in South India. Shows spend pacing, CPL and CPQL, inventory scorecard, funnel, regional performance, auto-generated insights and a budget reallocation what-if. Uses sample data.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F9F9FC;--cd:#fff;--ink:#1A1C1E;--mut:#5C626B;--ln:#D4D8DE;--soft:#EEF0F3;--pri:#0F3D5E;--teal:#0D9488;--amb:#B45309;--red:#BA1A1A;--grn:#15803D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--cd:#1E2022;--ink:#E2E2E5;--mut:#A7ADB6;--ln:#3A3D41;--soft:#2A2C2F;--pri:#A3CAF2;--teal:#2DD4BF;--amb:#F4BC7E;--red:#FFB4AB;--grn:#6EE7A0}}
+:root[data-theme="dark"]{--bg:#121416;--cd:#1E2022;--ink:#E2E2E5;--mut:#A7ADB6;--ln:#3A3D41;--soft:#2A2C2F;--pri:#A3CAF2;--teal:#2DD4BF;--amb:#F4BC7E;--red:#FFB4AB;--grn:#6EE7A0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2{font-family:Mulish,sans-serif;margin:0}
+h1{font-size:22px}h2{font-size:16px;margin-bottom:2px}
+.w{max-width:1280px;margin:0 auto;padding:20px 24px;display:flex;flex-direction:column;gap:18px}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:18px;min-width:0}
+.gr{display:grid;gap:14px}.g6{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.sub{color:var(--mut);font-size:12px;margin:0 0 10px}
+.hd{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+.fl{display:flex;flex-wrap:wrap;gap:10px}.fl label{display:flex;flex-direction:column;font-size:11px;color:var(--mut);gap:3px}
+select{font:inherit;font-size:13px;padding:6px 26px 6px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--cd);color:var(--ink)}
+.k span{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut)}
+.k b{display:block;font:800 24px Mulish,sans-serif;font-variant-numeric:tabular-nums;margin:2px 0}
+.k small{color:var(--mut);font-size:12px}
+.chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11px;font-weight:600;background:var(--soft);color:var(--mut);white-space:nowrap}
+.ok{color:var(--grn);background:color-mix(in srgb,var(--grn) 14%,transparent)}
+.wa{color:var(--amb);background:color-mix(in srgb,var(--amb) 16%,transparent)}
+.bd{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.ins{display:flex;gap:10px;padding:12px;border:1px solid var(--ln);border-radius:10px}
+.ins i{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.ins b{font-weight:600}.ins p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.ov{overflow-x:auto}
+.t{width:100%;border-collapse:collapse;font-size:13px;min-width:700px}
+.t th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);text-align:right;padding:6px;font-weight:600}
+.t td{padding:8px 6px;text-align:right;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}
+.t th:first-child,.t td:first-child{text-align:left;font-weight:600}
+.m{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mut);width:110px}
+.m b{flex:1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.m i{display:block;height:6px}
+.fn{display:grid;grid-template-columns:130px 1fr 110px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.fn div{height:18px;background:var(--soft);border-radius:4px;overflow:hidden}.fn i{display:block;height:18px;background:var(--pri)}
+.fn span:last-child{color:var(--mut);font-size:12px;text-align:right}
+svg text{fill:var(--mut);font-size:11px;font-family:inherit}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}.lg s{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;text-decoration:none}
+.wi{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.wi input{width:200px}
+.res{margin-top:12px;padding:12px;border-radius:10px;background:var(--soft)}
+.res b{font:800 22px Mulish,sans-serif}
+.note{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="hd">
+    <div>
+      <h1>Cordelia Cruises: CPM campaign dashboard</h1>
+      <p class="sub" style="margin:2px 0 0">South India · 10-second web video · ₹9L budget · primary KPI CPL, secondary CPQL <span class="chip wa">Sample data</span></p>
+    </div>
+    <div class="fl">
+      <label>Period<select id="fp"><option value="all">Flight to date (Dec 1–14)</option><option value="l7">Last 7 days</option></select></label>
+      <label>Region<select id="fr"></select></label>
+      <label>Inventory<select id="fi"></select></label>
+    </div>
+  </div>
+
+  <section class="c">
+    <h2>Insights and recommended actions</h2>
+    <p class="sub">Generated from the data for the selected period and region, across all inventory.</p>
+    <div class="gr g3" id="ins"></div>
+  </section>
+
+  <section class="gr g6" id="kp"></section>
+
+  <div class="gr g2">
+    <section class="c"><h2>Spend pacing, whole campaign</h2><p class="sub">Actual cumulative spend against an even burn of the ₹9L budget, with a projection at the current run rate.</p><div id="ca"></div></section>
+    <section class="c"><h2>Daily leads and qualified leads</h2><p class="sub">Uses the period, region and inventory filters.</p><div id="cb"></div></section>
+  </div>
+
+  <section class="c">
+    <h2>Inventory scorecard</h2>
+    <p class="sub">Shows all inventory (ignores the inventory filter). Action thresholds: Scale at CPQL ≤ 80% of target, Hold up to 120%, Cut above. Fewer than 5 qualified leads shows Low data.</p>
+    <div class="ov"><table class="t"><thead><tr><th>Inventory</th><th>Spend</th><th>eCPM</th><th>CTR</th><th>VTR</th><th>Leads</th><th>CPL</th><th>Qualified</th><th>CPQL</th><th>Spend share / qualified share</th><th>Action</th></tr></thead><tbody id="ib"></tbody></table></div>
+  </section>
+
+  <div class="gr g2">
+    <section class="c"><h2>Funnel</h2><p class="sub">Applies all filters. Bar length is on a log scale.</p><div id="fn"></div></section>
+    <section class="c">
+      <h2>Budget reallocation what-if</h2>
+      <p class="sub">Uses current CPQL by inventory for the selected period and region.</p>
+      <div class="wi">
+        <label class="sub" style="margin:0">From<br><select id="wf"></select></label>
+        <label class="sub" style="margin:0">To<br><select id="wt"></select></label>
+        <label class="sub" style="margin:0">Amount: <b id="wa" style="color:var(--ink)"></b><br><input type="range" id="wr" min="10000" max="200000" step="10000" value="50000"></label>
+      </div>
+      <div class="res" id="wo"></div>
+    </section>
+  </div>
+
+  <section class="c">
+    <h2>Regional performance</h2>
+    <p class="sub">Shows all regions (ignores the region filter); uses the period and inventory filters. Andhra Pradesh and Telangana are shown separately.</p>
+    <div class="ov"><table class="t"><thead><tr><th>Region</th><th>Spend</th><th>Leads</th><th>CPL</th><th>Qualified</th><th>CPQL</th><th>Qual. rate</th><th>Spend share / qualified share</th><th>Action</th></tr></thead><tbody id="rb"></tbody></table></div>
+  </section>
+
+  <p class="note">Definitions: eCPM = spend ÷ impressions × 1,000. CPL = spend ÷ leads. CPQL = spend ÷ qualified leads, with a target of ₹5,000. “Qualified” must be agreed with Cordelia (budget, travel intent, geography, contactable) and confirmed from their CRM. Sun TV and awareness placements can drive view-through leads that click-based attribution misses. All numbers on this page are simulated.</p>
+</div>
+
+<script>
+const BUD=900000,DAYS=30,EL=14,TGT=5000;
+const INV=[{id:"GPay",n:"Google Pay",imp:90,cpm:170,ctr:.0045,lr:.04,qr:.30,vtr:.68},{id:"MMT",n:"MakeMyTrip",imp:55,cpm:190,ctr:.006,lr:.04,qr:.18,vtr:.72},{id:"SUN",n:"Sun TV (web)",imp:50,cpm:235,ctr:.0025,lr:.03,qr:.14,vtr:.78},{id:"OTH",n:"Others",imp:25,cpm:130,ctr:.003,lr:.025,qr:.15,vtr:.60}];
+const REG=[{n:"Kerala",w:.28,l:1.2,q:1.1},{n:"Karnataka",w:.24,l:1,q:1.05},{n:"Tamil Nadu",w:.2,l:.9,q:.95},{n:"Telangana",w:.15,l:.95,q:1},{n:"Andhra Pradesh",w:.13,l:.75,q:.8}];
+const rows=[];
+(function(){let s=11;const r=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},n=()=>.85+.3*r();
+for(let d=0;d<EL;d++)INV.forEach(v=>REG.forEach(g=>{const f=v.id==="SUN"?1-d*.016:1,imp=v.imp*1000*g.w*n(),clk=imp*v.ctr*f*n(),leads=clk*v.lr*g.l*n();rows.push({d,i:v.id,g:g.n,imp,views:imp*v.vtr,clk,leads,q:leads*Math.min(.9,v.qr*g.q)*n(),spend:imp*v.cpm/1000})}))})();
+const $=id=>document.getElementById(id),fmt=n=>"₹"+Math.round(n).toLocaleString("en-IN"),num=n=>Math.round(n).toLocaleString("en-IN"),pc=(n,d=1)=>n.toFixed(d)+"%";
+const nm=id=>INV.find(v=>v.id===id).n;
+function agg(r){const s={imp:0,views:0,clk:0,leads:0,q:0,spend:0};r.forEach(x=>{for(const k in s)s[k]+=x[k]});s.cpm=s.imp?s.spend/s.imp*1e3:0;s.ctr=s.imp?s.clk/s.imp*100:0;s.vtr=s.imp?s.views/s.imp*100:0;s.cpl=s.leads?s.spend/s.leads:0;s.cpql=s.q?s.spend/s.q:0;s.qr=s.leads?s.q/s.leads*100:0;return s}
+const by=(r,k)=>{const m={};r.forEach(x=>(m[x[k]]=m[x[k]]||[]).push(x));return m};
+const st={p:"all",r:"all",i:"all"};
+const sel=(ur,ui)=>rows.filter(x=>(st.p==="all"||x.d>=7)&&(!ur||st.r==="all"||x.g===st.r)&&(!ui||st.i==="all"||x.i===st.i));
+const flag=a=>a.q<5?["Low data",""]:a.cpql<=TGT*.8?["Scale","ok"]:a.cpql<=TGT*1.2?["Hold","wa"]:["Cut","bd"];
+const col={ok:"--grn",wa:"--amb",bd:"--red"};
+const dt=d=>"Dec "+(d+1);
+function sh(a,b){const m=(v,c)=>`<div class="m"><b><i style="width:${Math.min(100,v)}%;background:var(${c})"></i></b>${v.toFixed(0)}%</div>`;return m(a,"--pri")+m(b,"--teal")}
+
+function insights(){
+  const B=sel(1,0),T=agg(B),W=agg(rows),g=by(B,"i"),out=[];
+  const I=INV.map(v=>({v,a:agg(g[v.id]||[])})).filter(o=>o.a.spend>0);
+  const bu=W.spend/BUD,tp=EL/DAYS,proj=W.spend/EL*DAYS,cap=(BUD-W.spend)/(DAYS-EL);
+  out.push(proj>BUD*1.05?["bd","Overpacing: "+pc(bu*100,0)+" of budget used at "+pc(tp*100,0)+" of the flight","At this run rate spend lands near "+fmt(proj)+", about "+pc((proj/BUD-1)*100,0)+" over budget. Capping daily spend near "+fmt(cap)+" keeps the campaign inside ₹9L."]:proj<BUD*.9?["wa","Underpacing: "+pc(bu*100,0)+" of budget used at "+pc(tp*100,0)+" of the flight","Projected spend is "+fmt(proj)+". Check delivery and bids so planned impressions aren’t missed."]:["ok","Pacing is on track","Budget used is in line with time elapsed."]);
+  const gap=I.map(o=>({o,gp:o.a.spend/T.spend*100-(T.q?o.a.q/T.q*100:0)})).sort((a,b)=>b.gp-a.gp)[0];
+  if(gap&&gap.gp>10)out.push(["bd",gap.o.v.n+" takes "+pc(gap.o.a.spend/T.spend*100,0)+" of spend but "+pc(T.q?gap.o.a.q/T.q*100:0,0)+" of qualified leads","Its CPQL is "+fmt(gap.o.a.cpql)+" against "+fmt(T.cpql)+" blended."+(gap.o.a.q<20?" Only "+num(gap.o.a.q)+" qualified leads so far, so confirm with a few more days before cutting.":"")]);
+  const ok=I.filter(o=>o.a.q>=5).sort((a,b)=>a.a.cpql-b.a.cpql),best=ok[0],worst=I.filter(o=>o.a.q>0).sort((a,b)=>b.a.cpql-a.a.cpql)[0];
+  if(best)out.push(["ok",best.v.n+" is the most efficient source","CPQL "+fmt(best.a.cpql)+", "+pc((1-best.a.cpql/T.cpql)*100,0)+" below the blended "+fmt(T.cpql)+", with "+num(best.a.q)+" qualified leads."]);
+  if(best&&worst&&best!==worst){const gain=50000/best.a.cpql-50000/worst.a.cpql;out.push(["ok","Shifting ₹50,000 from "+worst.v.n+" to "+best.v.n+" adds about "+gain.toFixed(1)+" qualified leads","Assumes CPQL holds at the new volume. Returns usually fade as you scale, so move in steps."])}
+  const gR=by(sel(0,1),"g"),R=REG.map(r=>({r,a:agg(gR[r.n]||[])})).filter(o=>o.a.q>=5).sort((a,b)=>a.a.cpql-b.a.cpql);
+  if(R.length>1){const a=R[0],z=R[R.length-1];out.push(["wa",a.r.n+" converts best, "+z.r.n+" worst","CPQL "+fmt(a.a.cpql)+" against "+fmt(z.a.cpql)+". Review geo weights if the gap holds for another week."])}
+  const all=rows.filter(x=>st.r==="all"||x.g===st.r),g1=by(all.filter(x=>x.d<7),"i"),g2=by(all.filter(x=>x.d>=7),"i");
+  for(const v of INV){const c1=agg(g1[v.id]||[]).ctr,c2=agg(g2[v.id]||[]).ctr;if(c1&&c2/c1<.92){out.push(["wa",v.n+" CTR fell "+pc((1-c2/c1)*100,0)+" week over week","Possible creative fatigue or audience saturation. Rotate the 10-second creative or cap frequency."]);break}}
+  const q2=I.filter(o=>o.a.leads>=20),tc=I.slice().sort((a,b)=>b.a.ctr-a.a.ctr)[0],tq=q2.slice().sort((a,b)=>b.a.qr-a.a.qr)[0];
+  if(tc&&tq&&tc!==tq)out.push(["wa",tc.v.n+" has the highest CTR ("+pc(tc.a.ctr,2)+") but only "+pc(tc.a.qr,0)+" of its leads qualify","Clicks are cheap there, intent is weaker. Judge sources on CPQL, not CTR. "+tq.v.n+" qualifies "+pc(tq.a.qr,0)+"."]);
+  return out.slice(0,7)
+}
+function kpis(){
+  const A=agg(sel(1,1)),W=agg(rows),T=agg(rows.filter(x=>(st.p==="all"||x.d>=7)));
+  const bu=W.spend/BUD*100,tp=EL/DAYS*100,pace=bu>tp*1.15?["Over pace","bd"]:bu<tp*.85?["Under pace","wa"]:["On pace","ok"];
+  const cs=A.q<5?["Low data",""]:A.cpql<=TGT?["On target","ok"]:A.cpql<=TGT*1.15?["Near target","wa"]:["Above target","bd"];
+  const k=(l,v,s,c)=>`<div class="c k"><span>${l}</span><b>${v}</b><small>${s}</small>${c?` <span class="chip ${c[1]}">${c[0]}</span>`:""}</div>`;
+  $("kp").innerHTML=k("Spend",fmt(A.spend),pc(T.spend?A.spend/T.spend*100:0,0)+" of period spend")+k("Budget pacing",pc(bu,0)+" used","Day "+EL+" of "+DAYS+" ("+pc(tp,0)+" of flight)",pace)+k("Impressions",(A.imp/1e6).toFixed(2)+"M","eCPM "+fmt(A.cpm)+" · CTR "+pc(A.ctr,2))+k("Leads",num(A.leads),"CPL "+fmt(A.cpl)+" (primary KPI)")+k("Qualified leads",num(A.q),"CPQL "+fmt(A.cpql)+" vs target "+fmt(TGT),cs)+k("Qualification rate",pc(A.qr,0),"VTR "+pc(A.vtr,0)+" (10-second spot)")
+}
+function chartA(){
+  const w=520,h=190,p=34,daily=Array(EL).fill(0);rows.forEach(x=>daily[x.d]+=x.spend);let c=0;const cum=daily.map(v=>c+=v),rate=cum[EL-1]/EL,end=cum[EL-1]+rate*(DAYS-EL),my=Math.max(BUD,end)*1.06;
+  const X=d=>p+d*(w-p-10)/(DAYS-1),Y=v=>h-24-v/my*(h-40),P=a=>a.map((q,i)=>(i?"L":"M")+X(q[0]).toFixed(1)+" "+Y(q[1]).toFixed(1)).join("");
+  $("ca").innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Cumulative spend against even pace and budget"><line x1="${p}" x2="${w-10}" y1="${Y(BUD)}" y2="${Y(BUD)}" stroke="var(--red)" stroke-dasharray="6 4"/><text x="${p+2}" y="${Y(BUD)-4}">Budget ₹9L</text><path d="${P([[0,BUD/DAYS],[DAYS-1,BUD]])}" stroke="var(--mut)" stroke-dasharray="2 3" fill="none"/><path d="${P([[EL-1,cum[EL-1]],[DAYS-1,end]])}" stroke="var(--amb)" stroke-dasharray="6 4" fill="none" stroke-width="2"/><path d="${P(cum.map((v,i)=>[i,v]))}" stroke="var(--pri)" fill="none" stroke-width="2.5" stroke-linejoin="round"/><text x="${p}" y="${h-6}">Dec 1</text><text x="${X(EL-1)-14}" y="${h-6}">Dec 14</text><text x="${w-44}" y="${h-6}">Dec 30</text><text x="2" y="${Y(0)+4}">₹0</text><text x="${X(DAYS-1)-96}" y="${Y(end)-6}">Projected ₹${(end/1e5).toFixed(1)}L</text></svg><div class="lg"><span><s style="background:var(--pri)"></s>Actual</span><span><s style="background:var(--mut)"></s>Even pace</span><span><s style="background:var(--amb)"></s>Projection</span></div>`
+}
+function chartB(){
+  const A=sel(1,1),d0=st.p==="all"?0:7,ds=[];for(let d=d0;d<EL;d++)ds.push(d);
+  const L=ds.map(d=>agg(A.filter(x=>x.d===d))),my=Math.max(...L.map(a=>a.leads),1)*1.1,w=520,h=190,p=30,bw=(w-p-10)/ds.length,Y=v=>h-24-v/my*(h-40);
+  $("cb").innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Daily leads and qualified leads">${L.map((a,i)=>{const x=p+i*bw;return `<rect x="${x+1}" y="${Y(a.leads)}" width="${bw*.62}" height="${h-24-Y(a.leads)}" rx="2" fill="var(--pri)" opacity=".35"/><rect x="${x+1+bw*.1}" y="${Y(a.q)}" width="${bw*.42}" height="${h-24-Y(a.q)}" rx="2" fill="var(--teal)"/>`}).join("")}<text x="${p}" y="${h-6}">${dt(ds[0])}</text><text x="${w-48}" y="${h-6}">${dt(ds[ds.length-1])}</text><text x="2" y="${Y(my/1.1)+4}">${Math.round(my/1.1)}</text></svg><div class="lg"><span><s style="background:var(--pri);opacity:.45"></s>Leads</span><span><s style="background:var(--teal)"></s>Qualified</span></div>`
+}
+function tables(){
+  const B=sel(1,0),T=agg(B),g=by(B,"i");
+  $("ib").innerHTML=INV.map(v=>{const a=agg(g[v.id]||[]),f=flag(a);return `<tr><td>${v.n}</td><td>${fmt(a.spend)}</td><td>${fmt(a.cpm)}</td><td>${pc(a.ctr,2)}</td><td>${pc(a.vtr,0)}</td><td>${num(a.leads)}</td><td>${fmt(a.cpl)}</td><td>${num(a.q)}</td><td>${a.q?fmt(a.cpql):"–"}</td><td>${sh(T.spend?a.spend/T.spend*100:0,T.q?a.q/T.q*100:0)}</td><td><span class="chip ${f[1]}">${f[0]}</span>${a.q>=5&&a.q<20?' <span class="chip wa">Small sample</span>':""}</td></tr>`}).join("");
+  const S=sel(0,1),TS=agg(S),gr=by(S,"g");
+  $("rb").innerHTML=REG.map(r=>{const a=agg(gr[r.n]||[]),f=flag(a);return `<tr${st.r===r.n?' style="background:var(--soft)"':""}><td>${r.n}</td><td>${fmt(a.spend)}</td><td>${num(a.leads)}</td><td>${fmt(a.cpl)}</td><td>${num(a.q)}</td><td>${a.q?fmt(a.cpql):"–"}</td><td>${pc(a.qr,0)}</td><td>${sh(TS.spend?a.spend/TS.spend*100:0,TS.q?a.q/TS.q*100:0)}</td><td><span class="chip ${f[1]}">${f[0]}</span></td></tr>`}).join("")
+}
+function funnel(){
+  const A=agg(sel(1,1)),s=[["Impressions",A.imp,""],["Video views",A.views,"VTR "+pc(A.vtr,0)],["Clicks",A.clk,"CTR "+pc(A.ctr,2)],["Leads",A.leads,pc(A.clk?A.leads/A.clk*100:0,1)+" of clicks"],["Qualified leads",A.q,pc(A.qr,0)+" of leads"]],mx=Math.log10(A.imp||10);
+  $("fn").innerHTML=s.map(r=>`<div class="fn"><span>${r[0]}</span><div><i style="width:${Math.max(3,Math.log10(Math.max(r[1],1))/mx*100)}%"></i></div><span>${num(r[1])}${r[2]?"<br>"+r[2]:""}</span></div>`).join("")
+}
+function whatif(){
+  const amt=+$("wr").value,B=sel(1,0),g=by(B,"i"),f=$("wf").value,t=$("wt").value,a=agg(g[f]||[]),b=agg(g[t]||[]);
+  $("wa").textContent=fmt(amt);
+  if(f===t||!a.q||!b.q){$("wo").innerHTML="Pick two different sources that both have qualified leads.";return}
+  const lose=amt/a.cpql,gain=amt/b.cpql,net=gain-lose;
+  $("wo").innerHTML=`<b>${net>=0?"+":""}${net.toFixed(1)}</b> qualified leads<p class="sub" style="margin:4px 0 0">Move ${fmt(amt)} from ${nm(f)} (CPQL ${fmt(a.cpql)}) to ${nm(t)} (CPQL ${fmt(b.cpql)}): lose about ${lose.toFixed(1)}, gain about ${gain.toFixed(1)}. Assumes CPQL holds, and the new source can absorb the extra spend.${Math.min(a.q,b.q)<20?" Based on a small sample, so treat as directional.":""}</p>`
+}
+function render(){
+  $("ins").innerHTML=insights().map(o=>`<div class="ins"><i style="background:var(${col[o[0]]})"></i><div><b>${o[1]}</b><p>${o[2]}</p></div></div>`).join("");
+  kpis();chartA();chartB();tables();funnel();whatif()
+}
+$("fr").innerHTML='<option value="all">All South India</option>'+REG.map(r=>`<option>${r.n}</option>`).join("");
+$("fi").innerHTML='<option value="all">All inventory</option>'+INV.map(v=>`<option value="${v.id}">${v.n}</option>`).join("");
+$("wf").innerHTML=$("wt").innerHTML=INV.map(v=>`<option value="${v.id}">${v.n}</option>`).join("");
+$("wf").value="SUN";$("wt").value="GPay";
+[["fp","p"],["fr","r"],["fi","i"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{st[k]=e.target.value;render()}));
+["wf","wt","wr"].forEach(id=>$(id).addEventListener("input",whatif));
+render();
+</script>
+</body>
+</html>
